@@ -1,4 +1,4 @@
-import { tool } from '@opencode-ai/plugin';
+import { schema } from '../../../shared/tool-definition';
 import {
   DEFAULT_GREP_CONTEXT,
   DEFAULT_GREP_LIMIT,
@@ -8,7 +8,7 @@ import {
   MAX_GREP_TIMEOUT_MS,
 } from './constants';
 
-const z = tool.schema;
+const z = schema;
 
 export const grepArgsSchema: Record<string, unknown> = {
   pattern: z

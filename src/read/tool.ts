@@ -1,8 +1,4 @@
-import {
-  type PluginInput,
-  type ToolDefinition,
-  tool,
-} from '@opencode-ai/plugin';
+import { type PluginInput, type ToolDefinition, defineTool, schema } from '../shared/tool-definition';
 import {
   DEFAULT_OFFSET,
   DEFAULT_READ_LIMIT,
@@ -18,7 +14,7 @@ import {
 } from './permissions';
 import type { ReadArgs } from './types';
 
-const z = tool.schema;
+const z = schema;
 
 export const readArgsSchema: Record<string, unknown> = {
   filePath: z
@@ -51,9 +47,9 @@ type ReadToolContext = PluginInput & {
   };
 };
 export function createReadTool(pluginCtx: ReadToolContext): ToolDefinition {
-  return tool({
+  return defineTool({
     description: READ_DESCRIPTION,
-    args: readArgsSchema as Parameters<typeof tool>[0]['args'],
+    args: readArgsSchema as Parameters<typeof defineTool>[0]['args'],
     async execute(args, ctx) {
       ctx.abort?.throwIfAborted();
       const directory = ctx.directory ?? pluginCtx.directory;

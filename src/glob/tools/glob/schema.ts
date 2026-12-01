@@ -1,10 +1,11 @@
-import { tool } from '@opencode-ai/plugin';
+import { schema } from '../../../shared/tool-definition';
+import type { ZodRawShape } from 'zod';
 import { DEFAULT_GLOB_LIMIT, DEFAULT_GLOB_TIMEOUT_MS } from './constants';
 import { MAX_TIMEOUT_MS } from './normalize';
 
-const z = tool.schema;
+const z = schema;
 
-export const globArgsSchema: Parameters<typeof tool>[0]['args'] = {
+export const globArgsSchema: ZodRawShape = {
   pattern: z
     .string()
     .min(1)

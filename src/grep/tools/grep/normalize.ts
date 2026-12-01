@@ -1,6 +1,6 @@
 import { existsSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
-import type { PluginInput, ToolContext } from '@opencode-ai/plugin';
+import type { PluginInput, ToolContext } from '../../../shared/tool-definition';
 import {
   DEFAULT_GREP_CONTEXT,
   DEFAULT_GREP_LIMIT,

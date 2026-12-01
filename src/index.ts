@@ -12,7 +12,7 @@
  */
 import type { Plugin } from '@opencode/plugin';
 
-import { adaptTool } from './shared/adapter';
+import { createV2Tool } from './shared/adapter';
 import { GREP_DESCRIPTION } from './grep/tools/grep/constants';
 import { createGrepTool } from './grep/tools/grep/tool';
 import { GLOB_DESCRIPTION } from './glob/tools/glob/constants';
@@ -24,7 +24,7 @@ import { createReadTool } from './read/tool';
 import { hostOutputLimits, type ReadOutputLimits } from './read/limits';
 import { hostToolOutput } from './read/host-config';
 
-import type { PluginInput, ToolDefinition } from '@opencode-ai/plugin';
+import type { PluginInput, ToolDefinition } from './shared/tool-definition';
 
 /**
  * readchuck options schema (P5, D8).
@@ -118,7 +118,7 @@ export const setup: Plugin.Plugin['setup'] = async (ctx) => {
   // --- read ---------------------------------------------------------------
   const readLimits = () =>
     resolveReadLimits(ctx.options, ctx.location.directory);
-  const legacyRead = createReadTool({
+  const readDefinition = createReadTool({
     directory: ctx.location.directory,
     worktree: ctx.location.project.directory,
     readLimits,
@@ -128,12 +128,11 @@ export const setup: Plugin.Plugin['setup'] = async (ctx) => {
       ansiStrip?: boolean;
     };
   });
-  // The upstream adapter takes the raw v1 zod arg schema. We rename
-  // `filePath` -> `path` to match the native v2 `read` surface. The zod
-  // schema objects pass through `tool.schema.object` unchanged.
-  const legacyArgs = legacyRead.args as ToolDefinition['args'];
-  const { filePath, ...restReadArgs } = legacyArgs;
-  const adaptedRead = adaptTool(ctx, 'read', legacyRead, {
+  // Match the native v2 `read` input name while preserving the implementation's
+  // internal argument name.
+  const readArgs = readDefinition.args as ToolDefinition['args'];
+  const { filePath, ...restReadArgs } = readArgs;
+  const readTool = createV2Tool(ctx, 'read', readDefinition, {
     args: { path: filePath, ...restReadArgs },
     description: READ_DESCRIPTION.replaceAll('filePath', 'path'),
     input: (input: Record<string, unknown>) => ({
@@ -141,26 +140,26 @@ export const setup: Plugin.Plugin['setup'] = async (ctx) => {
       filePath: (input as { path?: unknown }).path,
     }),
   });
-  await ctx.tool.transform((editor) => editor.add(adaptedRead));
+  await ctx.tool.transform((editor) => editor.add(readTool));
 
   // --- grep ---------------------------------------------------------------
-  const legacyGrep = createGrepTool({
+  const grepDefinition = createGrepTool({
     directory: ctx.location.directory,
     worktree: ctx.location.project.directory,
   } as unknown as PluginInput);
-  const adaptedGrep = adaptTool(ctx, 'grep', legacyGrep, {
+  const grepTool = createV2Tool(ctx, 'grep', grepDefinition, {
     description: GREP_DESCRIPTION,
   });
-  await ctx.tool.transform((editor) => editor.add(adaptedGrep));
+  await ctx.tool.transform((editor) => editor.add(grepTool));
 
   // --- glob ---------------------------------------------------------------
   initLogger(ctx.location.project.id);
-  const legacyGlob = createGlobTool({
+  const globDefinition = createGlobTool({
     directory: ctx.location.directory,
     worktree: ctx.location.project.directory,
   } as unknown as PluginInput);
-  const adaptedGlob = adaptTool(ctx, 'glob', legacyGlob);
-  await ctx.tool.transform((editor) => editor.add(adaptedGlob));
+  const globTool = createV2Tool(ctx, 'glob', globDefinition);
+  await ctx.tool.transform((editor) => editor.add(globTool));
 };
 
 export default {

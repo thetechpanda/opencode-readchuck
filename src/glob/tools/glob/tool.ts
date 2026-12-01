@@ -1,8 +1,4 @@
-import {
-  type PluginInput,
-  type ToolDefinition,
-  tool,
-} from '@opencode-ai/plugin';
+import { type PluginInput, type ToolDefinition, defineTool } from '../../../shared/tool-definition';
 import { raceSignal } from '../../utils/abort';
 import { runOpenCodeSideEffect } from '../../utils/tool-context';
 import { GLOB_DESCRIPTION, GLOB_TOOL_ID } from './constants';
@@ -45,7 +41,7 @@ export function createGlobTool(
   const resolveCli =
     options.resolveCli ??
     ((signal?: AbortSignal) => resolveGlobCliAsync(undefined, signal));
-  return tool({
+  return defineTool({
     description: GLOB_DESCRIPTION,
     args: globArgsSchema,
     async execute(args, ctx) {

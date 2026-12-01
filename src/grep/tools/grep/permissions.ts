@@ -1,6 +1,6 @@
 import { readdir, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
-import type { ToolContext } from '@opencode-ai/plugin';
+import type { ToolContext } from '../../../shared/tool-definition';
 import { runOpenCodeSideEffect } from '../../utils/opencode-effects';
 import { createSearchAbortError } from './runtime';
 import type { NormalizedGrepInput } from './types';

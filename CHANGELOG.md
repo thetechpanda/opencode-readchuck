@@ -2,12 +2,20 @@
 
 All notable changes to `readchuck` are documented here.
 
+## 1.0.1 — 2026-12-01
+
+- Keep the published plugin on OpenCode v2: remove the runtime dependency on
+  the v1 `@opencode-ai/plugin` package, use Zod directly for schemas, and emit
+  native v2 `Info` tool definitions through `@opencode/plugin`'s v2 transform
+  API. This also fixes the missing `@opencode-ai/plugin` import in the 1.0.0
+  npm artifact.
+
 ## 1.0.0 — 2026-11-30
 
 - Published as [`@thetechpanda/opencode-readchuck`](https://www.npmjs.com/package/@thetechpanda/opencode-readchuck).
   The package ships compiled `dist/` plus TypeScript declarations, with a
-  root `index.js` shim for local directory loading; the SDK and `effect` are
-  externals supplied by the host, and `prepack` runs a clean build.
+  root `index.js` shim for local directory loading; `prepack` runs a clean
+  build.
 - Read window budget sourced from the host `tool_output` config key:
   `options.tool_output` (`max_lines`, `max_bytes`) overrides it explicitly,
   and with no options the plugin reads the host config file (env

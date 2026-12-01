@@ -1,8 +1,4 @@
-import {
-  type PluginInput,
-  type ToolDefinition,
-  tool,
-} from '@opencode-ai/plugin';
+import { type PluginInput, type ToolDefinition, defineTool } from '../../../shared/tool-definition';
 import { runOpenCodeSideEffect } from '../../utils/opencode-effects';
 import { GREP_DESCRIPTION, GREP_TOOL_ID } from './constants';
 import { formatGrepResult } from './format';
@@ -175,9 +171,9 @@ export function createGrepTool(
   options: CreateGrepToolOptions = {},
 ): ToolDefinition {
   const run = options.run ?? runRipgrep;
-  const argsSchema = grepArgsSchema as Parameters<typeof tool>[0]['args'];
+  const argsSchema = grepArgsSchema as Parameters<typeof defineTool>[0]['args'];
 
-  return tool({
+  return defineTool({
     description: GREP_DESCRIPTION,
     args: argsSchema,
     async execute(args, ctx) {

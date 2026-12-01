@@ -2,7 +2,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from '@opencode/plugin';
 import type { Info } from '@opencode/plugin/promise/tool';
-import { type ToolDefinition, tool } from '@opencode-ai/plugin';
+import { type ToolDefinition, schema } from './tool-definition';
 
 type Options = {
   args?: ToolDefinition['args'];
@@ -44,19 +44,19 @@ async function projectRoot(directory: string): Promise<string> {
   }
 }
 
-export function adaptTool(
+export function createV2Tool(
   ctx: Plugin.Context,
   name: 'grep' | 'glob' | 'read',
-  legacy: ToolDefinition,
+  definition: ToolDefinition,
   options: Options = {},
 ): Info {
-  const object = tool.schema.object(options.args ?? legacy.args);
+  const object = schema.object(options.args ?? definition.args);
   const standard = object['~standard'];
-  const inputSchema = tool.schema.toJSONSchema(object, {
+  const inputSchema = schema.toJSONSchema(object, {
     target: 'draft-2020-12',
     io: 'input',
   });
-  const outputSchema = tool.schema.toJSONSchema(object, {
+  const outputSchema = schema.toJSONSchema(object, {
     target: 'draft-2020-12',
     io: 'output',
   });
@@ -65,7 +65,7 @@ export function adaptTool(
 
   return {
     name,
-    description: options.description ?? legacy.description,
+    description: options.description ?? definition.description,
     input: {
       '~standard': {
         version: 1,
@@ -76,7 +76,7 @@ export function adaptTool(
     },
     options: { codemode: false },
     async execute(input, toolCtx) {
-      const result = await legacy.execute(options.input?.(input) ?? input, {
+      const result = await definition.execute(options.input?.(input) ?? input, {
         sessionID: toolCtx.sessionID,
         messageID: toolCtx.messageID,
         agent: toolCtx.agent,

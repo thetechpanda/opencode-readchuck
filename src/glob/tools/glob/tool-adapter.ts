@@ -1,5 +1,5 @@
 import path from 'node:path';
-import type { ToolContext } from '@opencode-ai/plugin';
+import type { ToolContext } from '../../../shared/tool-definition';
 import {
   runBestEffortOpenCodeSideEffect,
   runOpenCodeSideEffect,

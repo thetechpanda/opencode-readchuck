@@ -232,9 +232,10 @@ dist/       # built entry: index.js + .d.ts tree (shipped in the package)
 spike/      # P1 spike: the replacement proof, kept as evidence
 ```
 
-`src/` compiles to `dist/` with `bun build` (the OpenCode SDK and `effect`
-kept external — the host supplies them) plus `tsc --emitDeclarationOnly` for
-TypeScript declarations. Scripts: `bun run test` (115 tests),
+`src/` compiles to `dist/` with `bun build` plus `tsc --emitDeclarationOnly` for
+TypeScript declarations. The v2 `@opencode/plugin` API is used for plugin
+registration; runtime libraries such as `effect`, `proper-lockfile`, `which`,
+and `zod` are declared package dependencies. Scripts: `bun run test` (115 tests),
 `bun run typecheck`, `bun run build`, and `bun run prepack` (the clean build
 used by `npm pack`/`npm publish`).
 
