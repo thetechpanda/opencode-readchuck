@@ -26,8 +26,7 @@ Add it to the `plugins` array in your OpenCode config (`opencode.json` /
 `opencode.jsonc`). The `package` value accepts an npm name, a local directory
 path, or a git spec.
 
-**Local directory** (development, or before the npm publish) — a plain
-string path:
+**Local directory** (development) — a plain string path:
 
 ```jsonc
 {
@@ -47,14 +46,16 @@ resolution path that the compiled server fails silently (Bun CLI resolves
 it fine; the server does not). The package therefore ships `main` and no
 `exports` map.
 
-**npm, once published:**
+**Published npm package:** [`@thetechpanda/opencode-readchuck`](https://www.npmjs.com/package/@thetechpanda/opencode-readchuck)
+
+Add the package to OpenCode's plugin list:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
     {
-      "package": "opencode-readchuck",
+      "package": "@thetechpanda/opencode-readchuck",
       "options": {
         "tool_output": { "max_lines": 250, "max_bytes": 32768 },
         "readchuck": { "index_max_lines": 20, "ansi_strip": true },
@@ -71,7 +72,7 @@ it fine; the server does not). The package therefore ships `main` and no
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
     {
-      "package": "github:<owner>/opencode-readchuck",
+      "package": "github:thetechpanda/opencode-readchuck",
       "options": {
         "tool_output": { "max_lines": 250 },
       },
@@ -80,8 +81,8 @@ it fine; the server does not). The package therefore ships `main` and no
 }
 ```
 
-A bare string entry (`"plugins": ["opencode-readchuck"]`) is also valid and means "no
-options"; see Configuration for what that implies.
+A bare string entry (`"plugins": ["@thetechpanda/opencode-readchuck"]`) is also
+valid and means "no options"; see Configuration for what that implies.
 
 ## Configuration
 
@@ -93,7 +94,7 @@ are validated defensively at runtime (see Limitations).
 {
   "plugins": [
     {
-      "package": "opencode-readchuck",
+      "package": "@thetechpanda/opencode-readchuck",
       "options": {
         "tool_output": { "max_lines": 250, "max_bytes": 32768 },
         "readchuck": { "index_max_lines": 20, "ansi_strip": true },

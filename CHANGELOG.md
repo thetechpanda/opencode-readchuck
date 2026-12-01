@@ -4,10 +4,10 @@ All notable changes to `readchuck` are documented here.
 
 ## 1.0.0 — 2026-11-30
 
-- Publishable packaging: the plugin ships compiled `dist/` (`index.mjs` plus
-  TypeScript declarations) behind a package `exports` map, with a root shim
-  for directory loading; the SDK and `effect` are externals supplied by the
-  host, and `prepack` runs a clean build.
+- Published as [`@thetechpanda/opencode-readchuck`](https://www.npmjs.com/package/@thetechpanda/opencode-readchuck).
+  The package ships compiled `dist/` plus TypeScript declarations, with a
+  root `index.js` shim for local directory loading; the SDK and `effect` are
+  externals supplied by the host, and `prepack` runs a clean build.
 - Read window budget sourced from the host `tool_output` config key:
   `options.tool_output` (`max_lines`, `max_bytes`) overrides it explicitly,
   and with no options the plugin reads the host config file (env
