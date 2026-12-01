@@ -1,0 +1,88 @@
+import type { Stats } from 'node:fs';
+
+export type ReadArgs = {
+  filePath: string;
+  offset?: number;
+  limit?: number;
+};
+
+export type NormalizedReadArgs = {
+  filePath: string;
+  offset: number;
+  limit: number;
+};
+
+export type ReadTargetKind = 'file' | 'directory' | 'special';
+
+export type TextReadResult = {
+  kind: 'text';
+  path: string;
+  content: string;
+  startLine: number;
+  endLine: number;
+  totalLines?: number;
+  truncatedByBytes: boolean;
+  truncatedByLineLength: boolean;
+  firstTruncatedLine?: number;
+  hasMore: boolean;
+};
+
+export type DirectoryReadResult = {
+  kind: 'directory';
+  path: string;
+  entries: string[];
+  offset: number;
+  limit: number;
+  totalEntries: number;
+  totalEntriesKnown: boolean;
+  hasMore: boolean;
+  truncatedByBytes: boolean;
+  formattedOutput?: string;
+};
+
+export type ImageInfoResult = {
+  kind: 'image';
+  path: string;
+  mime: string;
+  sizeBytes: number;
+  width?: number;
+  height?: number;
+};
+
+export type NotebookReadResult = Omit<TextReadResult, 'kind'> & {
+  kind: 'notebook';
+  mode: 'parsed' | 'raw-fallback';
+};
+
+export type PdfReadResult = {
+  kind: 'pdf';
+  path: string;
+  pageCount?: number;
+};
+
+export type ReadInspection = {
+  args: NormalizedReadArgs;
+  resolvedPath: string;
+  accessPath: string;
+  realPath?: string;
+  exists: boolean;
+  kind: ReadTargetKind;
+  fileStat?: Stats;
+};
+
+export type ReadExecutionResult = {
+  output: string;
+  metadata: Record<string, unknown>;
+  attachments?: Array<{
+    type: 'file';
+    mime: string;
+    url: string;
+    filename?: string;
+  }>;
+  /**
+   * P4 structure-index lines, prepended before the numbered window in the
+   * rendered output. Present only for text (and notebook) reads; binary,
+   * image, PDF and directory reads carry no index.
+   */
+  indexLines?: string[];
+};
