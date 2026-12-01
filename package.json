@@ -1,9 +1,27 @@
 {
-  "name": "opencode-readchuck",
+  "name": "@thetechpanda/opencode-readchuck",
   "version": "1.0.0",
   "description": "Budgeted OpenCode read, grep and glob tools with a structure index.",
-  "type": "module",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "read",
+    "grep",
+    "glob",
+    "budget",
+    "structure-index"
+  ],
+  "homepage": "https://github.com/thetechpanda/opencode-readchuck#readme",
+  "bugs": {
+    "url": "https://github.com/thetechpanda/opencode-readchuck/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thetechpanda/opencode-readchuck.git"
+  },
   "license": "MIT",
+  "author": "the tech panda",
+  "type": "module",
   "main": "index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -14,21 +32,6 @@
     "NOTICE.md",
     "CHANGELOG.md"
   ],
-  "keywords": [
-    "opencode",
-    "opencode-plugin",
-    "read",
-    "grep",
-    "glob",
-    "budget",
-    "structure-index"
-  ],
-  "engines": {
-    "node": ">=22"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "bun build src/index.ts --outdir dist --target bun --external @opencode/plugin --external @opencode-ai/plugin --external effect --external proper-lockfile --external which && tsc -p tsconfig.build.json",
     "prepack": "bun run build",
@@ -40,14 +43,6 @@
     "proper-lockfile": "^4.1.2",
     "which": "^7.0.0"
   },
-  "peerDependencies": {
-    "@opencode/plugin": ">=2.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@opencode/plugin": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@opencode-ai/plugin": "1.19.5",
     "@opencode/plugin": "2.4.2",
@@ -56,5 +51,19 @@
     "@types/which": "^3.0.4",
     "bun-types": "latest",
     "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
